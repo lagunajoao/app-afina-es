@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Afinador de Cordas</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>🎸 Afinador</h1>
+            <nav class="tabs">
+                <button class="tab-btn active" onclick="switchTab('afinador')">Afinador</button>
+                <button class="tab-btn" onclick="switchTab('afinacoes')">Afinaçõices</button>
+            </nav>
+        </header>
+
+        <!-- Aba do Afinador -->
+        <main id="afinadorTab" class="tab-content active">
+            <div class="tuner-container">
+                <div class="note-display">
+                    <span id="detectedNote">--</span>
+                    <span id="detectedFreq">0 Hz</span>
+                </div>
+                <div class="tuner-meter-container">
+                    <div class="tuner-meter">
+                        <div class="meter-fill" id="meterFill"></div>
+                    </div>
+                    <div class="meter-scale">
+                        <span>-50</span><span>-25</span><span>0</span><span>+25</span><span>+50</span>
+                    </div>
+                </div>
+                <button id="startTuner" onclick="toggleTuner()">Iniciar Afinador</button>
+                <select id="instrumentSelect" onchange="updateStringSelector()">
+                    <option value="">Selecione o instrumento</option>
+                </select>
+                <select id="stringSelect" onchange="updateTargetNote()">
+                    <option value="">Selecione a corda</option>
+                </select>
+                <div class="target-note">
+                    Nota alvo: <span id="targetNote">--</span>
+                </div>
+            </div>
+        </main>
+
+        <!-- Aba de Afinações -->
+        <main id="afinacoesTab" class="tab-content">
+            <div class="presets-container">
+                <h2>Afinações Padrão</h2>
+                <div id="presetsList" class="presets-grid"></div>
+                
+                <h2>Afinações Personalizadas</h2>
+                <div id="customTunings" class="custom-tunings"></div>
+                
+                <button class="add-btn" onclick="showAddTuningForm()">+ Nova Afinação</button>
+            </div>
+
+            <!-- Modal para adicionar afinação -->
+            <div id="addTuningModal" class="modal">
+                <div class="modal-content">
+                    <h3>Nova Afinação Personalizada</h3>
+                    <input type="text" id="tuningName" placeholder="Nome da afinação">
+                    <div id="stringsInput">
+                        <div class="string-input">
+                            <input type="text" placeholder="Nota (ex: E2, A3)" maxlength="3">
+                            <button onclick="removeStringInput(this)">×</button>
+                        </div>
+                    </div>
+                    <button onclick="addStringInput()">+ Corda</button>
+                    <div class="modal-buttons">
+                        <button onclick="saveCustomTuning()">Salvar</button>
+                        <button onclick="closeModal()">Cancelar</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="tuner.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
